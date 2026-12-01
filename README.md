@@ -1,44 +1,92 @@
-# QA Bootcamp: Week 3 starter
+# QA Bootcamp: Week 3
 
-This is your starting point for Week 3. Create your own copy with **Use this template**, then clone your copy.
+This repository contains my Week 3 QA Bootcamp exercises, including SQL data-quality checks, Python fundamentals, and safe handling of missing data.
 
 ## What's in here
 
-| Folder | What it's for |
+| Folder | What's included |
 |---|---|
-| `data/` | `shop.db`, a SQLite database for an online hardware shop (customers, products, orders, order_items). |
-| `sql/` | Your SQL queries go here. |
-| `python_basics/` | Your Python practice scripts go here. |
-| `src/` | Code you will test: `chatbot/` (a returns-policy chatbot) and `agent/` (a customer-support agent). Treat both as black boxes: test them through their functions and don't read their code. |
-| `tests/` | Your pytest tests. `test_setup.py` checks your environment is ready. |
+| `data/` | `shop.db`, a SQLite database for an online hardware shop. |
+| `sql/` | SQL queries and data-quality checks. |
+| `python_basics/` | Python practice scripts covering dictionaries, functions, and conditionals. |
+| `src/` | Code under test, including the chatbot, customer-support agent, and profile validator. |
+| `tests/` | Pytest tests for the project. |
 
-## You need
+## Week 3 Day 12: SQL and Python
 
-Python 3.9 or newer. Check with `python3 --version` (on Windows: `python --version`).
+### 1. SQL practice
 
-## Set up
+Practised SQL queries involving:
+- Selecting and filtering records.
+- Counting records.
+- Grouping and aggregating data.
+- Using `JOIN` and `LEFT JOIN`.
+- Identifying customers without orders.
 
-Create a virtual environment in the project folder:
+### 2. SQL data-quality checks
+
+Created `sql/data-quality.sql` with five checks:
+
+| Check | Finding |
+|---|---|
+| Invalid customer references | 3 orders reference nonexistent customers. |
+| Duplicate customer emails | 4 customer records across 2 duplicate email groups. |
+| Invalid order item quantities | 4 records have quantities below 1. |
+| Negative product stock | No products have negative stock. |
+| Orders without order items | 2 orders have no associated order items. |
+
+These checks help identify data-integrity issues that may not be visible through the application interface.
+
+### 3. Python fundamentals
+
+Created practice scripts in `python_basics/`:
+
+- `dictionaries.py`: Dictionary creation, accessing values, `.get()`, and handling missing keys.
+- `functions.py`: Functions, parameters, return values, and default arguments.
+- `conditionals.py`: Using `if`, `elif`, and `else`.
+- `profile-validator-notes.md`: Notes comparing TypeScript and Python concepts.
+
+### 4. Python profile validator
+
+Created `src/profile_validator.py` to recreate the Week 2 TypeScript profile validator in Python.
+
+The `is_notified(user)` function:
+- Returns `True` when notifications is explicitly `True`.
+- Returns `False` when settings are missing.
+- Returns `False` when notifications are missing.
+- Uses dictionary `.get()` to safely handle missing keys.
+
+Run it with:
 
 ```bash
-python3 -m venv venv
+python src/profile_validator.py
 ```
 
-Activate it.
+Expected output:
 
-Mac or Linux:
+```text
+User 1: True
+User 2: False
+User 3: False
+```
+
+## Environment setup
+
+Python 3.9 or newer is required.
+
+Create a virtual environment:
 
 ```bash
-source venv/bin/activate
+python -m venv venv
 ```
 
-Windows:
+Activate it on Windows:
 
-```
-venv\Scripts\activate
+```bash
+source venv/Scripts/activate
 ```
 
-Install the packages:
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
@@ -48,11 +96,4 @@ pip install -r requirements.txt
 
 ```bash
 pytest
-```
-
-You should see `1 passed`. Because `pytest.ini` puts `src` on the path, your tests can import the code directly:
-
-```python
-from chatbot import ask, all_answers
-from agent import run_agent
 ```
