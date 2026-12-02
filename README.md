@@ -97,3 +97,64 @@ pip install -r requirements.txt
 ```bash
 pytest
 ```
+
+## Week 3 Day 13: Automated Testing
+
+### Running the tests
+
+Activate the virtual environment and install dependencies:
+
+```bash
+source venv/Scripts/activate
+pip install -r requirements.txt
+```
+
+Run the complete test suite:
+
+```bash
+pytest -v
+```
+
+Run only the 15 passing tests, excluding the two database checks”:
+
+```bash
+pytest -v --ignore=tests/test_shop_data.py
+```
+
+### Test file coverage
+
+| Test file | Coverage |
+|---|---|
+| `test_pytest_basics.py` | Basic assertions and parameterized tests. |
+| `test_profile_validator.py` | Notification checks, including missing settings and keys. |
+| `test_api.py` | Products API status code and response data validation. |
+| `test_cart.py` | Adding a product to a cart and rejecting requests with missing quantity. |
+| `test_shop_data.py` | Database integrity checks for customer references and duplicate customer emails. |
+| `conftest.py` | Shared fixtures for cart setup/cleanup and read-only SQLite database access. |
+
+
+### Database test findings
+
+The two tests in `test_shop_data.py` expose existing data-quality violations:
+
+- `test_every_order_has_a_customer`: Finds 3 orders referencing nonexistent customers.
+- `test_no_customers_share_an_email`: Finds 4 customer records across 2 duplicate email groups.
+
+These failures are intentional findings. The assertions are retained to expose the existing data-integrity issues rather than modify the database to make the tests pass.
+
+### API test reliability
+
+The API and cart tests depend on the external Practice Software Testing API.
+
+- Product IDs can become unavailable, causing cart requests to return 404.
+- API requests and cart cleanup can experience connection or timeout errors.
+
+These are external API and test-data reliability concerns, not the intentional database findings.
+
+### Test execution results
+
+An earlier full run reported 15 passed and 2 failed.
+
+A subsequent run reported 13 passed, 4 failed, and 1 error. The additional failures involved API timeouts and an unavailable product ID.
+
+The two database failures remained consistent across both runs.
