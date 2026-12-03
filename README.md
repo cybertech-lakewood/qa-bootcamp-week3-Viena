@@ -158,3 +158,29 @@ An earlier full run reported 15 passed and 2 failed.
 A subsequent run reported 13 passed, 4 failed, and 1 error. The additional failures involved API timeouts and an unavailable product ID.
 
 The two database failures remained consistent across both runs.
+
+## Week 3 Day 14: Chatbot and Agent Testing
+
+### Regression tests and experiments
+
+Added automated tests for chatbot rules and a mock customer-support agent.
+
+- `tests/test_agent.py`: Checks the support agent's tool selection, arguments, order statuses, and number of steps.
+- `experiments/test_chatbot_rules.py`: Tests chatbot responses against the stated return-policy rules.
+- `experiments/test_chatbot_similarity.py`: Experiments with chatbot response similarity checks.
+
+### Running the tests
+
+Run the regression tests in `tests/`:
+
+```bash
+pytest
+```
+
+Run today's chatbot experiments:
+
+```bash
+pytest experiments/
+```
+
+The tests check expected behaviour and help identify incorrect tool calls, arguments, and responses.
