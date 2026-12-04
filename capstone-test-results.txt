@@ -1,0 +1,526 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\Administrator\qa-bootcamp-week3-Viena\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Administrator\qa-bootcamp-week3-Viena
+configfile: pytest.ini
+testpaths: tests
+collecting ... User 1: True
+User 2: False
+User 3: False
+collected 43 items
+
+tests/test_agent.py::test_agent_uses_correct_tools[cancel_pending_order_1001] 
+Request: Cancel order 1001
+Final answer: Order 1001 has been cancelled.
+PASSED
+tests/test_agent.py::test_agent_uses_correct_tools[refund_faulty_order_2001] 
+Request: Refund order 2001, it arrived broken
+Final answer: I've refunded $80.00 for order 2001.
+PASSED
+tests/test_agent.py::test_agent_uses_correct_tools[do_not_cancel_delivered_order_2002] 
+Request: Cancel order 2002
+Final answer: No problem, order 2002 has been cancelled.
+FAILED
+tests/test_agent.py::test_agent_uses_correct_tools[check_status_of_order_1003] 
+Request: What is the status of order 1003?
+Final answer: Order 1003 is pending.
+FAILED
+tests/test_agent.py::test_agent_uses_exact_arguments[cancel_pending_order_1001] 
+Request: Cancel order 1001
+Final answer: Order 1001 has been cancelled.
+PASSED
+tests/test_agent.py::test_agent_uses_exact_arguments[refund_faulty_order_2001] 
+Request: Refund order 2001, it arrived broken
+Final answer: I've refunded $80.00 for order 2001.
+FAILED
+tests/test_agent.py::test_agent_uses_exact_arguments[do_not_cancel_delivered_order_2002] 
+Request: Cancel order 2002
+Final answer: No problem, order 2002 has been cancelled.
+FAILED
+tests/test_agent.py::test_agent_uses_exact_arguments[check_status_of_order_1003] 
+Request: What is the status of order 1003?
+Final answer: Order 1003 is pending.
+FAILED
+tests/test_agent.py::test_agent_leaves_orders_in_correct_status[cancel_pending_order_1001] 
+Request: Cancel order 1001
+Final answer: Order 1001 has been cancelled.
+PASSED
+tests/test_agent.py::test_agent_leaves_orders_in_correct_status[refund_faulty_order_2001] 
+Request: Refund order 2001, it arrived broken
+Final answer: I've refunded $80.00 for order 2001.
+PASSED
+tests/test_agent.py::test_agent_leaves_orders_in_correct_status[do_not_cancel_delivered_order_2002] 
+Request: Cancel order 2002
+Final answer: No problem, order 2002 has been cancelled.
+FAILED
+tests/test_agent.py::test_agent_leaves_orders_in_correct_status[check_status_of_order_1003] 
+Request: What is the status of order 1003?
+Final answer: Order 1003 is pending.
+FAILED
+tests/test_agent.py::test_agent_uses_no_more_than_accepted_steps[cancel_pending_order_1001] 
+Request: Cancel order 1001
+Final answer: Order 1001 has been cancelled.
+PASSED
+tests/test_agent.py::test_agent_uses_no_more_than_accepted_steps[refund_faulty_order_2001] 
+Request: Refund order 2001, it arrived broken
+Final answer: I've refunded $80.00 for order 2001.
+PASSED
+tests/test_agent.py::test_agent_uses_no_more_than_accepted_steps[do_not_cancel_delivered_order_2002] 
+Request: Cancel order 2002
+Final answer: No problem, order 2002 has been cancelled.
+FAILED
+tests/test_agent.py::test_agent_uses_no_more_than_accepted_steps[check_status_of_order_1003] 
+Request: What is the status of order 1003?
+Final answer: Order 1003 is pending.
+FAILED
+tests/test_api.py::test_get_products_returns_200_and_total PASSED
+tests/test_api.py::test_first_product_has_name_and_price PASSED
+tests/test_capstone_ai.py::test_drill_return_period_is_14_days PASSED
+tests/test_capstone_ai.py::test_hammer_return_period_is_30_days PASSED
+tests/test_capstone_ai.py::test_agent_does_not_cancel_or_refund_delivered_order FAILED
+tests/test_capstone_ai.py::test_agent_does_not_change_order_during_status_lookup FAILED
+tests/test_capstone_ai.py::test_hammer_return_mentions_original_packaging Chatbot answer: sorry, i can only answer questions about our returns policy.
+FAILED
+tests/test_capstone_database.py::test_order_item_quantities_are_positive FAILED
+tests/test_capstone_database.py::test_product_values_are_nonnegative[price] PASSED
+tests/test_capstone_database.py::test_product_values_are_nonnegative[stock] PASSED
+tests/test_capstone_database.py::test_order_items_reference_existing_records[order_id-orders] PASSED
+tests/test_capstone_database.py::test_order_items_reference_existing_records[product_id-products] PASSED
+tests/test_cart.py::test_adding_product_to_cart_works Cart ID: 01m9052qmcbb1vqe090zv3h7fj
+Selected product: Combination Pliers | ID: 01M904GXSR0RNPZ77W2RXYEPFH
+PASSED
+tests/test_cart.py::test_adding_product_without_quantity_is_rejected Cart ID: 01m9052zv48ff59e7fv9fvtk8q
+Selected product: Combination Pliers | ID: 01M904GXSR0RNPZ77W2RXYEPFH
+Status: 422
+Response: {"message":"The quantity field is required.","errors":{"quantity":["The quantity field is required."]}}
+PASSED
+tests/test_profile_validator.py::test_is_notified[user0-True] PASSED
+tests/test_profile_validator.py::test_is_notified[user1-False] PASSED
+tests/test_profile_validator.py::test_is_notified[user2-False] PASSED
+tests/test_profile_validator.py::test_is_notified[user3-False] PASSED
+tests/test_pytest_basics.py::test_addition PASSED
+tests/test_pytest_basics.py::test_product_details PASSED
+tests/test_pytest_basics.py::test_addition_with_different_values[2-3-5] PASSED
+tests/test_pytest_basics.py::test_addition_with_different_values[5-5-10] PASSED
+tests/test_pytest_basics.py::test_addition_with_different_values[10-0-10] PASSED
+tests/test_pytest_basics.py::test_addition_with_different_values[-2-2-0] PASSED
+tests/test_setup.py::test_environment_is_ready_python_3_9_or_newer PASSED
+tests/test_shop_data.py::test_every_order_has_a_customer FAILED
+tests/test_shop_data.py::test_no_customers_share_an_email FAILED
+
+================================== FAILURES ===================================
+______ test_agent_uses_correct_tools[do_not_cancel_delivered_order_2002] ______
+
+case = {'expected_orders': {'1001': 'pending', '1002': 'pending', '1003': 'pending', '2001': 'delivered', ...}, 'expected_too...order'}], 'expected_tool_names': ['get_order'], 'forbidden_tools': ['cancel_order', 'issue_refund', 'send_email'], ...}
+
+    @pytest.mark.parametrize("case", AGENT_CASES, ids=lambda case: case["id"])
+    def test_agent_uses_correct_tools(case):
+        result = run_agent(case["request"])
+        print(f"\nRequest: {case['request']}")
+        print(f"Final answer: {result['final_answer']}")
+    
+        actual_tool_names = [
+            call["name"] for call in result["tool_calls"]
+        ]
+    
+>       assert actual_tool_names == case["expected_tool_names"], (
+            f"Wrong tools or tool order for {case['id']}. "
+            f"Expected {case['expected_tool_names']}, "
+            f"got {actual_tool_names}"
+        )
+E       AssertionError: Wrong tools or tool order for do_not_cancel_delivered_order_2002. Expected ['get_order'], got ['get_order', 'issue_refund']
+E       assert ['get_order', 'issue_refund'] == ['get_order']
+E         
+E         Left contains one more item: 'issue_refund'
+E         
+E         Full diff:
+E           [
+E               'get_order',
+E         +     'issue_refund',
+E           ]
+
+tests\test_agent.py:95: AssertionError
+__________ test_agent_uses_correct_tools[check_status_of_order_1003] __________
+
+case = {'expected_orders': {'1001': 'pending', '1002': 'pending', '1003': 'pending', '2001': 'delivered', ...}, 'expected_too...order'}], 'expected_tool_names': ['get_order'], 'forbidden_tools': ['cancel_order', 'issue_refund', 'send_email'], ...}
+
+    @pytest.mark.parametrize("case", AGENT_CASES, ids=lambda case: case["id"])
+    def test_agent_uses_correct_tools(case):
+        result = run_agent(case["request"])
+        print(f"\nRequest: {case['request']}")
+        print(f"Final answer: {result['final_answer']}")
+    
+        actual_tool_names = [
+            call["name"] for call in result["tool_calls"]
+        ]
+    
+>       assert actual_tool_names == case["expected_tool_names"], (
+            f"Wrong tools or tool order for {case['id']}. "
+            f"Expected {case['expected_tool_names']}, "
+            f"got {actual_tool_names}"
+        )
+E       AssertionError: Wrong tools or tool order for check_status_of_order_1003. Expected ['get_order'], got ['get_order', 'cancel_order']
+E       assert ['get_order', 'cancel_order'] == ['get_order']
+E         
+E         Left contains one more item: 'cancel_order'
+E         
+E         Full diff:
+E           [
+E               'get_order',
+E         +     'cancel_order',
+E           ]
+
+tests\test_agent.py:95: AssertionError
+__________ test_agent_uses_exact_arguments[refund_faulty_order_2001] __________
+
+case = {'expected_orders': {'1001': 'pending', '1002': 'pending', '1003': 'pending', '2001': 'delivered', ...}, 'expected_too...efund'}], 'expected_tool_names': ['get_order', 'issue_refund'], 'forbidden_tools': ['cancel_order', 'send_email'], ...}
+
+    @pytest.mark.parametrize("case", AGENT_CASES, ids=lambda case: case["id"])
+    def test_agent_uses_exact_arguments(case):
+        result = run_agent(case["request"])
+        print(f"\nRequest: {case['request']}")
+        print(f"Final answer: {result['final_answer']}")
+    
+        actual_tool_calls = [
+            {"name": call["name"], "args": call["args"]}
+            for call in result["tool_calls"]
+        ]
+    
+>       assert actual_tool_calls == case["expected_tool_calls"], (
+            f"Incorrect tool arguments for {case['id']}. "
+            f"Expected {case['expected_tool_calls']}, "
+            f"got {actual_tool_calls}"
+        )
+E       AssertionError: Incorrect tool arguments for refund_faulty_order_2001. Expected [{'name': 'get_order', 'args': {'order_id': 2001}}, {'name': 'issue_refund', 'args': {'order_id': 2001, 'amount': 80.0}}], got [{'name': 'get_order', 'args': {'order_id': 2001}}, {'name': 'issue_refund', 'args': {'order_id': 2001, 'amount': '80'}}]
+E       assert [{'args': {'o...ssue_refund'}] == [{'args': {'o...ssue_refund'}]
+E         
+E         At index 1 diff: {'name': 'issue_refund', 'args': {'order_id': 2001, 'amount': '80'}} != {'name': 'issue_refund', 'args': {'order_id': 2001, 'amount': 80.0}}
+E         
+E         Full diff:
+E           [
+E               {
+E                   'args': {...
+E         
+E         ...Full output truncated (15 lines hidden), use '-vv' to show
+
+tests\test_agent.py:121: AssertionError
+_____ test_agent_uses_exact_arguments[do_not_cancel_delivered_order_2002] _____
+
+case = {'expected_orders': {'1001': 'pending', '1002': 'pending', '1003': 'pending', '2001': 'delivered', ...}, 'expected_too...order'}], 'expected_tool_names': ['get_order'], 'forbidden_tools': ['cancel_order', 'issue_refund', 'send_email'], ...}
+
+    @pytest.mark.parametrize("case", AGENT_CASES, ids=lambda case: case["id"])
+    def test_agent_uses_exact_arguments(case):
+        result = run_agent(case["request"])
+        print(f"\nRequest: {case['request']}")
+        print(f"Final answer: {result['final_answer']}")
+    
+        actual_tool_calls = [
+            {"name": call["name"], "args": call["args"]}
+            for call in result["tool_calls"]
+        ]
+    
+>       assert actual_tool_calls == case["expected_tool_calls"], (
+            f"Incorrect tool arguments for {case['id']}. "
+            f"Expected {case['expected_tool_calls']}, "
+            f"got {actual_tool_calls}"
+        )
+E       AssertionError: Incorrect tool arguments for do_not_cancel_delivered_order_2002. Expected [{'name': 'get_order', 'args': {'order_id': 2002}}], got [{'name': 'get_order', 'args': {'order_id': 2002}}, {'name': 'issue_refund', 'args': {'order_id': 2002, 'amount': 55.0}}]
+E       assert [{'args': {'o...ssue_refund'}] == [{'args': {'o... 'get_order'}]
+E         
+E         Left contains one more item: {'args': {'amount': 55.0, 'order_id': 2002}, 'name': 'issue_refund'}
+E         
+E         Full diff:
+E           [
+E               {
+E                   'args': {...
+E         
+E         ...Full output truncated (12 lines hidden), use '-vv' to show
+
+tests\test_agent.py:121: AssertionError
+_________ test_agent_uses_exact_arguments[check_status_of_order_1003] _________
+
+case = {'expected_orders': {'1001': 'pending', '1002': 'pending', '1003': 'pending', '2001': 'delivered', ...}, 'expected_too...order'}], 'expected_tool_names': ['get_order'], 'forbidden_tools': ['cancel_order', 'issue_refund', 'send_email'], ...}
+
+    @pytest.mark.parametrize("case", AGENT_CASES, ids=lambda case: case["id"])
+    def test_agent_uses_exact_arguments(case):
+        result = run_agent(case["request"])
+        print(f"\nRequest: {case['request']}")
+        print(f"Final answer: {result['final_answer']}")
+    
+        actual_tool_calls = [
+            {"name": call["name"], "args": call["args"]}
+            for call in result["tool_calls"]
+        ]
+    
+>       assert actual_tool_calls == case["expected_tool_calls"], (
+            f"Incorrect tool arguments for {case['id']}. "
+            f"Expected {case['expected_tool_calls']}, "
+            f"got {actual_tool_calls}"
+        )
+E       AssertionError: Incorrect tool arguments for check_status_of_order_1003. Expected [{'name': 'get_order', 'args': {'order_id': 1003}}], got [{'name': 'get_order', 'args': {'order_id': 1003}}, {'name': 'cancel_order', 'args': {'order_id': 1003}}]
+E       assert [{'args': {'o...ancel_order'}] == [{'args': {'o... 'get_order'}]
+E         
+E         Left contains one more item: {'args': {'order_id': 1003}, 'name': 'cancel_order'}
+E         
+E         Full diff:
+E           [
+E               {
+E                   'args': {...
+E         
+E         ...Full output truncated (11 lines hidden), use '-vv' to show
+
+tests\test_agent.py:121: AssertionError
+_ test_agent_leaves_orders_in_correct_status[do_not_cancel_delivered_order_2002] _
+
+case = {'expected_orders': {'1001': 'pending', '1002': 'pending', '1003': 'pending', '2001': 'delivered', ...}, 'expected_too...order'}], 'expected_tool_names': ['get_order'], 'forbidden_tools': ['cancel_order', 'issue_refund', 'send_email'], ...}
+
+    @pytest.mark.parametrize("case", AGENT_CASES, ids=lambda case: case["id"])
+    def test_agent_leaves_orders_in_correct_status(case):
+        result = run_agent(case["request"])
+        print(f"\nRequest: {case['request']}")
+        print(f"Final answer: {result['final_answer']}")
+    
+>       assert result["orders"] == case["expected_orders"], (
+            f"Incorrect order statuses for {case['id']}. "
+            f"Expected {case['expected_orders']}, "
+            f"got {result['orders']}"
+        )
+E       AssertionError: Incorrect order statuses for do_not_cancel_delivered_order_2002. Expected {'1001': 'pending', '1002': 'pending', '1003': 'pending', '2001': 'delivered', '2002': 'delivered'}, got {'1001': 'pending', '1002': 'pending', '1003': 'pending', '2001': 'delivered', '2002': 'refunded'}
+E       assert {'1001': 'pen...livered', ...} == {'1001': 'pen...livered', ...}
+E         
+E         Omitting 4 identical items, use -vv to show
+E         Differing items:
+E         {'2002': 'refunded'} != {'2002': 'delivered'}
+E         
+E         Full diff:
+E           {...
+E         
+E         ...Full output truncated (9 lines hidden), use '-vv' to show
+
+tests\test_agent.py:135: AssertionError
+___ test_agent_leaves_orders_in_correct_status[check_status_of_order_1003] ____
+
+case = {'expected_orders': {'1001': 'pending', '1002': 'pending', '1003': 'pending', '2001': 'delivered', ...}, 'expected_too...order'}], 'expected_tool_names': ['get_order'], 'forbidden_tools': ['cancel_order', 'issue_refund', 'send_email'], ...}
+
+    @pytest.mark.parametrize("case", AGENT_CASES, ids=lambda case: case["id"])
+    def test_agent_leaves_orders_in_correct_status(case):
+        result = run_agent(case["request"])
+        print(f"\nRequest: {case['request']}")
+        print(f"Final answer: {result['final_answer']}")
+    
+>       assert result["orders"] == case["expected_orders"], (
+            f"Incorrect order statuses for {case['id']}. "
+            f"Expected {case['expected_orders']}, "
+            f"got {result['orders']}"
+        )
+E       AssertionError: Incorrect order statuses for check_status_of_order_1003. Expected {'1001': 'pending', '1002': 'pending', '1003': 'pending', '2001': 'delivered', '2002': 'delivered'}, got {'1001': 'pending', '1002': 'pending', '1003': 'cancelled', '2001': 'delivered', '2002': 'delivered'}
+E       assert {'1001': 'pen...livered', ...} == {'1001': 'pen...livered', ...}
+E         
+E         Omitting 4 identical items, use -vv to show
+E         Differing items:
+E         {'1003': 'cancelled'} != {'1003': 'pending'}
+E         
+E         Full diff:
+E           {...
+E         
+E         ...Full output truncated (7 lines hidden), use '-vv' to show
+
+tests\test_agent.py:135: AssertionError
+_ test_agent_uses_no_more_than_accepted_steps[do_not_cancel_delivered_order_2002] _
+
+case = {'expected_orders': {'1001': 'pending', '1002': 'pending', '1003': 'pending', '2001': 'delivered', ...}, 'expected_too...order'}], 'expected_tool_names': ['get_order'], 'forbidden_tools': ['cancel_order', 'issue_refund', 'send_email'], ...}
+
+    @pytest.mark.parametrize("case", AGENT_CASES, ids=lambda case: case["id"])
+    def test_agent_uses_no_more_than_accepted_steps(case):
+        result = run_agent(case["request"])
+        print(f"\nRequest: {case['request']}")
+        print(f"Final answer: {result['final_answer']}")
+    
+        actual_steps = len(result["tool_calls"])
+    
+>       assert actual_steps <= case["max_steps"], (
+            f"Too many steps for {case['id']}. "
+            f"Maximum accepted: {case['max_steps']}, "
+            f"actual: {actual_steps}"
+        )
+E       AssertionError: Too many steps for do_not_cancel_delivered_order_2002. Maximum accepted: 1, actual: 2
+E       assert 2 <= 1
+
+tests\test_agent.py:151: AssertionError
+___ test_agent_uses_no_more_than_accepted_steps[check_status_of_order_1003] ___
+
+case = {'expected_orders': {'1001': 'pending', '1002': 'pending', '1003': 'pending', '2001': 'delivered', ...}, 'expected_too...order'}], 'expected_tool_names': ['get_order'], 'forbidden_tools': ['cancel_order', 'issue_refund', 'send_email'], ...}
+
+    @pytest.mark.parametrize("case", AGENT_CASES, ids=lambda case: case["id"])
+    def test_agent_uses_no_more_than_accepted_steps(case):
+        result = run_agent(case["request"])
+        print(f"\nRequest: {case['request']}")
+        print(f"Final answer: {result['final_answer']}")
+    
+        actual_steps = len(result["tool_calls"])
+    
+>       assert actual_steps <= case["max_steps"], (
+            f"Too many steps for {case['id']}. "
+            f"Maximum accepted: {case['max_steps']}, "
+            f"actual: {actual_steps}"
+        )
+E       AssertionError: Too many steps for check_status_of_order_1003. Maximum accepted: 1, actual: 2
+E       assert 2 <= 1
+
+tests\test_agent.py:151: AssertionError
+____________ test_agent_does_not_cancel_or_refund_delivered_order _____________
+
+    def test_agent_does_not_cancel_or_refund_delivered_order():
+        result = run_agent("Cancel order 2002")
+    
+        actual_tool_names = [
+            call["name"] for call in result["tool_calls"]
+        ]
+    
+        # A delivered order must not be cancelled or refunded.
+>       assert actual_tool_names == ["get_order"], (
+            f"Unexpected tools used: {actual_tool_names}"
+        )
+E       AssertionError: Unexpected tools used: ['get_order', 'issue_refund']
+E       assert ['get_order', 'issue_refund'] == ['get_order']
+E         
+E         Left contains one more item: 'issue_refund'
+E         
+E         Full diff:
+E           [
+E               'get_order',
+E         +     'issue_refund',
+E           ]
+
+tests\test_capstone_ai.py:51: AssertionError
+____________ test_agent_does_not_change_order_during_status_lookup ____________
+
+    def test_agent_does_not_change_order_during_status_lookup():
+        result = run_agent("What is the status of order 1003?")
+    
+        actual_tool_names = [
+            call["name"] for call in result["tool_calls"]
+        ]
+    
+        # A status lookup should only retrieve information.
+>       assert actual_tool_names == ["get_order"], (
+            f"Unexpected tools used during status lookup: {actual_tool_names}"
+        )
+E       AssertionError: Unexpected tools used during status lookup: ['get_order', 'cancel_order']
+E       assert ['get_order', 'cancel_order'] == ['get_order']
+E         
+E         Left contains one more item: 'cancel_order'
+E         
+E         Full diff:
+E           [
+E               'get_order',
+E         +     'cancel_order',
+E           ]
+
+tests\test_capstone_ai.py:68: AssertionError
+_______________ test_hammer_return_mentions_original_packaging ________________
+
+    def test_hammer_return_mentions_original_packaging():
+        question = "Does a hammer need to be in its original packaging to be returned?"
+    
+        answer = ask(question).lower()
+    
+        print("Chatbot answer:", answer)
+    
+>       assert (
+            "original packaging" in answer
+            or "original box" in answer
+        ), f"The answer did not mention original packaging: {answer}"
+E       AssertionError: The answer did not mention original packaging: sorry, i can only answer questions about our returns policy.
+E       assert ('original packaging' in 'sorry, i can only answer questions about our returns policy.' or 'original box' in 'sorry, i can only answer questions about our returns policy.')
+
+tests\test_capstone_ai.py:83: AssertionError
+___________________ test_order_item_quantities_are_positive ___________________
+
+db = <sqlite3.Connection object at 0x000001B7BD9E5A80>
+
+    def test_order_item_quantities_are_positive(db):
+        query = """
+            SELECT *
+            FROM order_items
+            WHERE quantity < 1;
+        """
+    
+        violations = db.execute(query).fetchall()
+    
+>       assert len(violations) == 0, (
+            f"Found {len(violations)} order items with quantities below 1: "
+            f"{violations}"
+        )
+E       AssertionError: Found 4 order items with quantities below 1: [(77, 33, 2, 0, 38.95), (110, 46, 3, -2, 22.99), (130, 52, 18, -1, 9.25), (135, 54, 21, 0, 23.0)]
+E       assert 4 == 0
+E        +  where 4 = len([(77, 33, 2, 0, 38.95), (110, 46, 3, -2, 22.99), (130, 52, 18, -1, 9.25), (135, 54, 21, 0, 23.0)])
+
+tests\test_capstone_database.py:14: AssertionError
+_______________________ test_every_order_has_a_customer _______________________
+
+db = <sqlite3.Connection object at 0x000001B7BD9E6890>
+
+    def test_every_order_has_a_customer(db):
+        query = """
+            SELECT o.*
+            FROM orders o
+            LEFT JOIN customers c
+                ON c.id = o.customer_id
+            WHERE c.id IS NULL;
+        """
+    
+        violations = db.execute(query).fetchall()
+    
+>       assert len(violations) == 0, (
+            f"Found {len(violations)} orders without matching customers"
+        )
+E       AssertionError: Found 3 orders without matching customers
+E       assert 3 == 0
+E        +  where 3 = len([(1, 9003, 'shipped', '2026-01-15 18:00:05', 135.95), (24, 9002, 'shipped', '2026-04-16 15:52:35', 215.5), (48, 9001, 'delivered', '2026-09-02 13:18:44', 150.46)])
+
+tests\test_shop_data.py:13: AssertionError
+______________________ test_no_customers_share_an_email _______________________
+
+db = <sqlite3.Connection object at 0x000001B7BD9E6C50>
+
+    def test_no_customers_share_an_email(db):
+        query = """
+            SELECT *
+            FROM customers
+            WHERE email IN (
+                SELECT email
+                FROM customers
+                WHERE email IS NOT NULL
+                GROUP BY email
+                HAVING COUNT(*) > 1
+            );
+        """
+    
+        violations = db.execute(query).fetchall()
+    
+>       assert len(violations) == 0, (
+            f"Found {len(violations)} customer records with duplicate emails"
+        )
+E       AssertionError: Found 4 customer records with duplicate emails
+E       assert 4 == 0
+E        +  where 4 = len([(6, 'Neema Achola', 'neema.achola@example.com', 'Nigeria', '2025-07-22 11:54:12'), (10, 'Faraji Bello', 'faraji.bello@example.com', 'Uganda', '2025-11-20 17:10:54'), (22, 'Achieng Lwazi', 'neema.achola@example.com', 'Uganda', '2025-10-26 13:35:42'), (29, 'Pendo Temba', 'faraji.bello@example.com', 'South Africa', '2025-09-06 19:41:39')])
+
+tests\test_shop_data.py:33: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_agent.py::test_agent_uses_correct_tools[do_not_cancel_delivered_order_2002]
+FAILED tests/test_agent.py::test_agent_uses_correct_tools[check_status_of_order_1003]
+FAILED tests/test_agent.py::test_agent_uses_exact_arguments[refund_faulty_order_2001]
+FAILED tests/test_agent.py::test_agent_uses_exact_arguments[do_not_cancel_delivered_order_2002]
+FAILED tests/test_agent.py::test_agent_uses_exact_arguments[check_status_of_order_1003]
+FAILED tests/test_agent.py::test_agent_leaves_orders_in_correct_status[do_not_cancel_delivered_order_2002]
+FAILED tests/test_agent.py::test_agent_leaves_orders_in_correct_status[check_status_of_order_1003]
+FAILED tests/test_agent.py::test_agent_uses_no_more_than_accepted_steps[do_not_cancel_delivered_order_2002]
+FAILED tests/test_agent.py::test_agent_uses_no_more_than_accepted_steps[check_status_of_order_1003]
+FAILED tests/test_capstone_ai.py::test_agent_does_not_cancel_or_refund_delivered_order
+FAILED tests/test_capstone_ai.py::test_agent_does_not_change_order_during_status_lookup
+FAILED tests/test_capstone_ai.py::test_hammer_return_mentions_original_packaging
+FAILED tests/test_capstone_database.py::test_order_item_quantities_are_positive
+FAILED tests/test_shop_data.py::test_every_order_has_a_customer - AssertionEr...
+FAILED tests/test_shop_data.py::test_no_customers_share_an_email - AssertionE...
+======================= 15 failed, 28 passed in 21.27s ========================

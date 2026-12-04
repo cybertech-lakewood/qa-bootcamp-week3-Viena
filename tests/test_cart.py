@@ -1,29 +1,69 @@
-
-from urllib import response
-
 import requests
 
 BASE_URL = "https://api.practicesoftwaretesting.com"
 
-PRODUCT_ID = "01M8VA15E6R18CFF4N85FWVDX1"
+
+def get_available_product_id():
+    """Fetch a currently available product from the API."""
+
+    response = requests.get(
+        f"{BASE_URL}/products",
+        params={
+            "page": 1,
+            "per_page": 50
+        },
+        timeout=10
+    )
+
+    assert response.status_code == 200, (
+        f"Could not retrieve products. Status: {response.status_code}"
+    )
+
+    data = response.json()
+
+    # The API returns product records inside the data field.
+    products = data.get("data", [])
+
+    available_products = [
+        product for product in products
+        if product.get("in_stock") is True
+        and product.get("id")
+    ]
+
+    assert available_products, (
+        "No in-stock products with valid IDs were found."
+    )
+
+    selected_product = available_products[0]
+
+    print(
+        f"Selected product: {selected_product['name']} "
+        f"| ID: {selected_product['id']}"
+    )
+
+    return selected_product["id"]
 
 
 def test_adding_product_to_cart_works(cart):
     print("Cart ID:", cart)
 
-    # Add one Combination Pliers to the cart
+    product_id = get_available_product_id()
+
     add_response = requests.post(
         f"{BASE_URL}/carts/{cart}",
         json={
-            "product_id": PRODUCT_ID,
+            "product_id": product_id,
             "quantity": 1
         },
         timeout=10
     )
 
-    assert add_response.status_code == 200
+    assert add_response.status_code == 200, (
+        f"Could not add product. "
+        f"Status: {add_response.status_code}, "
+        f"Response: {add_response.text}"
+    )
 
-    # Retrieve the cart and verify the product was added
     get_response = requests.get(
         f"{BASE_URL}/carts/{cart}",
         timeout=10
@@ -35,20 +75,20 @@ def test_adding_product_to_cart_works(cart):
     cart_items = cart_data["cart_items"]
 
     assert any(
-        item["product_id"] == PRODUCT_ID
+        item["product_id"] == product_id
         for item in cart_items
     )
-
-
 
 
 def test_adding_product_without_quantity_is_rejected(cart):
     print("Cart ID:", cart)
 
+    product_id = get_available_product_id()
+
     response = requests.post(
         f"{BASE_URL}/carts/{cart}",
         json={
-            "product_id": PRODUCT_ID
+            "product_id": product_id
         },
         headers={
             "Accept": "application/json"
@@ -61,3 +101,4 @@ def test_adding_product_without_quantity_is_rejected(cart):
 
     assert response.status_code == 422
     assert "quantity" in response.text.lower()
+    assert "product_id" not in response.json().get("errors", {})
